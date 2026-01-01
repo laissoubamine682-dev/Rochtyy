@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>كل عام وأنتِ معي</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap');
+
+body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at top, #1b2735, #090a0f);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Amiri', serif;
+    color: #f5f5f5;
+    overflow: hidden;
+}
+
+.container {
+    text-align: center;
+    max-width: 900px;
+    padding: 25px;
+}
+
+#mainText {
+    font-size: 3.6em;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+    text-shadow: 0 0 18px rgba(255,255,255,0.45);
+}
+
+#name {
+    font-size: 2.2em;
+    margin-bottom: 30px;
+    color: #e6cfa7;
+    opacity: 0;
+    transition: opacity 2s ease;
+}
+
+#subText {
+    font-size: 1.7em;
+    line-height: 1.9;
+    opacity: 0;
+    transition: opacity 2s ease;
+}
+
+#date {
+    margin-top: 45px;
+    font-size: 1.1em;
+    opacity: 0.6;
+}
+
+/* زر الموسيقى */
+#audioBtn {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: 'Amiri', serif;
+}
+
+/* نجوم */
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    opacity: 0.8;
+    animation: twinkle 4s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: 0.2; }
+    to { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div id="mainText"></div>
+
+    <div id="name">Rochty</div>
+
+    <div id="subText">
+        في بداية عامٍ جديد،  
+        لا أجد أمنية أصدق  
+        من أن تبقي هذا الشعور كما هو…  
+        هادئًا، صادقًا، ومقيمًا في القلب.  
+        بعض الأرواح لا تُقال كثيرًا،  
+        يكفي أنها تُحس.
+    </div>
+
+    <div id="date"></div>
+</div>
+
+<!-- موسيقى -->
+<audio id="bgMusic" loop>
+    <source src="https://cdn.pixabay.com/audio/2022/10/03/audio_4b6c4b35b6.mp3" type="audio/mpeg">
+</audio>
+
+<button id="audioBtn">تشغيل الموسيقى 🎵</button>
+
+<script>
+// كتابة تدريجية
+const text = "كل عام وأنتِ معي";
+let i = 0;
+const speed = 120;
+
+function typeWriter() {
+    if (i < text.length) {
+        document.getElementById("mainText").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, speed);
+    } else {
+        document.getElementById("name").style.opacity = 1;
+        document.getElementById("subText").style.opacity = 1;
+    }
+}
+typeWriter();
+
+// التاريخ
+const today = new Date();
+document.getElementById("date").innerHTML =
+    today.toLocaleDateString('ar-DZ', { year: 'numeric', month: 'long', day: 'numeric' });
+
+// موسيقى تشغيل/إيقاف
+const music = document.getElementById("bgMusic");
+const btn = document.getElementById("audioBtn");
+let playing = false;
+
+btn.onclick = () => {
+    if (!playing) {
+        music.play();
+        btn.innerText = "إيقاف الموسيقى 🔇";
+    } else {
+        music.pause();
+        btn.innerText = "تشغيل الموسيقى 🎵";
+    }
+    playing = !playing;
+};
+
+// نجوم
+for (let s = 0; s < 80; s++) {
+    let star = document.createElement("div");
+    star.className = "star";
+    star.style.top = Math.random() * 100 + "vh";
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(star);
+}
+</script>
+
+</body>
+</html>
